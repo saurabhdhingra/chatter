@@ -7,7 +7,7 @@ const router = Router();
 const prisma = new PrismaClient();
 
 const messageSchema = z.object({
-    message: z.string().min(1, "Message cannot be empty"),
+    message: z.string().min(1, "Message cannot be empty").max(2000, "Message too long"),
     sessionId: z.string().optional(),
 });
 

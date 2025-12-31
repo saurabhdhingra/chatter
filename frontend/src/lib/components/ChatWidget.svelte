@@ -25,10 +25,35 @@
     }
   }
 
+  onMount(async () => {
+    const savedSessionId = localStorage.getItem('spur_chat_session');
+    if (savedSessionId) {
+      sessionId = savedSessionId;
+      try {
+        const resp = await fetch(`${baseUrl}/chat/sessions/${sessionId}`);
+        if (resp.ok) {
+          const data = await resp.json();
+          if (data.messages && data.messages.length > 0) {
+            messages = data.messages.map((m: any) => ({
+              role: m.role,
+              content: m.content
+            }));
+          }
+        }
+      } catch (e) {
+        console.error('Failed to load history');
+      }
+    }
+  });
+
   async function sendMessage() {
     if (!inputValue.trim() || isLoading) return;
 
     const userMessage = inputValue;
+    if (userMessage.length > 1000) {
+      alert("Message is too long. Please keep it under 1000 characters.");
+      return;
+    }
     inputValue = '';
     messages.push({ role: 'user', content: userMessage });
     isLoading = true;
@@ -48,6 +73,7 @@
       if (data.reply) {
         messages.push({ role: 'assistant', content: data.reply });
         sessionId = data.sessionId;
+        localStorage.setItem('spur_chat_session', sessionId);
       } else {
         messages.push({ role: 'assistant', content: 'Sorry, I encountered an error. Please try again.' });
       }
