@@ -2,7 +2,7 @@
   import { onMount } from 'svelte';
   import { fade, slide } from 'svelte/transition';
   import { marked } from 'marked';
-  import { PUBLIC_BASE_URL } from '$env/static/public';
+  import { env } from '$env/dynamic/public';
 
   let isOpen = $state(false);
   let messages = $state([
@@ -12,7 +12,7 @@
   let isLoading = $state(false);
   let sessionId = $state('');
 
-  const baseUrl = PUBLIC_BASE_URL || 'http://localhost:3000';
+  const baseUrl = env.PUBLIC_BASE_URL || 'http://localhost:3000';
 
   let messageContainer = $state<HTMLDivElement | undefined>(undefined);
 
