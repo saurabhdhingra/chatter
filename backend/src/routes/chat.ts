@@ -4,11 +4,8 @@ import { generateReply } from '../services/llm';
 import { z } from 'zod';
 
 const router = Router();
-const prisma = new PrismaClient({
-    // In Prisma 7, config is often handled via prisma.config.ts
-    // but if it fails to pick up, we can try to pass it specifically.
-    // Actually, let's try to just use default and ensure env is loaded.
-});
+const prisma = new PrismaClient();
+
 const messageSchema = z.object({
     message: z.string().min(1, "Message cannot be empty"),
     sessionId: z.string().optional(),

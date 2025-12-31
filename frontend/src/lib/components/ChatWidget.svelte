@@ -2,6 +2,7 @@
   import { onMount } from 'svelte';
   import { fade, slide } from 'svelte/transition';
   import { marked } from 'marked';
+  import { PUBLIC_BASE_URL } from '$env/static/public';
 
   let isOpen = $state(false);
   let messages = $state([
@@ -10,6 +11,8 @@
   let inputValue = $state('');
   let isLoading = $state(false);
   let sessionId = $state('');
+
+  const baseUrl = PUBLIC_BASE_URL || 'http://localhost:3000';
 
   let messageContainer = $state<HTMLDivElement | undefined>(undefined);
 
@@ -32,7 +35,7 @@
     scrollToBottom();
 
     try {
-      const resp = await fetch('http://localhost:3000/chat/message', {
+      const resp = await fetch(`${baseUrl}/chat/message`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -49,7 +52,7 @@
         messages.push({ role: 'assistant', content: 'Sorry, I encountered an error. Please try again.' });
       }
     } catch (e) {
-      messages.push({ role: 'assistant', content: 'Connection failed. Is the backend running?' });
+      messages.push({ role: 'assistant', content: 'Couldn\'t connect to backend.' });
     } finally {
       isLoading = false;
       scrollToBottom();

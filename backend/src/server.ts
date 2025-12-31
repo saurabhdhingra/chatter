@@ -1,5 +1,6 @@
 import dotenv from 'dotenv';
 dotenv.config();
+console.log('DATBASE_URL LOADED:', process.env.DATABASE_URL?.substring(0, 20) + '...');
 
 import express from 'express';
 import cors from 'cors';
